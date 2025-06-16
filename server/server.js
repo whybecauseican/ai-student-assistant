@@ -1,0 +1,47 @@
+import dotenv from "dotenv";
+//Load env file
+dotenv.config();
+
+import express from "express";
+import cors from "cors";
+import mongoose from "mongoose";
+
+import chatStreamRoute from "./routes/chat-routes.js"
+
+//Create instance of Express application
+const app = express();
+
+//Apply Middleware
+
+// const corsOptions = {
+//   origin: 'http://172.31.6.49:3000', // Frontend URL
+//   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+//   allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'Origin', 'X-Requested-With'],
+//   credentials: true,
+//   optionsSuccessStatus: 200
+// };
+// app.use(cors(corsOptions));
+
+// Handle OPTIONS preflight requests
+// app.options('*', cors(corsOptions));
+
+app.use(cors());
+app.use(express.json());
+
+//Connect to MongoDB
+mongoose.connect(process.env.MONGO_URI, {
+  dbName: 'AIDA'
+}).then(() => {
+  console.log("✅ MongoDB Connected Successfully");
+}).catch((err) => {
+  console.error("❌ MongoDB Connection Error:", err);
+  process.exit(1);
+});
+
+//api routes
+app.use('/api', chatStreamRoute);
+
+//Start Server
+app.listen(process.env.PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server running on port ${process.env.PORT}`);
+});
