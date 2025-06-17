@@ -1,8 +1,5 @@
-// import { v4 as uuidv4 } from 'uuid';
 import Conversation from '../models/Conversation.js';
-// import MessageEmbedding from '../models/MessageEmbedding.js';
-import { getRelevantFEUInfo } from '../../services/filesearch.js'; // Adjust path as needed
-// import { generateEmbedding } from '../utils/embedding.js'; // Adjust path as needed
+import { getRelevantFEUInfo } from '../../services/filesearch.js';
 import basicModel from '../../services/llm.js';
 
 export const handleChatStream = async (req, res) => {
@@ -82,36 +79,6 @@ export const handleChatStream = async (req, res) => {
     );
 
     if (!response) throw new Error('No response from AI model');
-
-    // let  conversation= conversationId
-    //   ? await Conversation.findOne({ _id: conversationId })
-    //   : new Conversation({
-    //       userId: userId,
-    //       messages: [],
-    //       isNewConversation: true,
-    //       createdAt: new Date(),
-    //     });
-
-    // const messageId = uuidv4();
-    // const embedding = await generateEmbedding(message);
-    // await new MessageEmbedding({
-    //   CONVO_ID: conversation._id,
-    //   text: message,
-    //   embedding,
-    //   timestamp: new Date(),
-    //   sender: 'user',
-    //   messageId
-    // }).save();
-
-    // const responseEmbedding = await generateEmbedding(fullResponse);
-    // await new MessageEmbedding({
-    //   CONVO_ID: conversation.CONVO_ID,
-    //   text: fullResponse,
-    //   embedding: responseEmbedding,
-    //   timestamp: new Date(),
-    //   sender: 'assistant',
-    //   messageId: uuidv4()
-    // }).save();
 
     conversation.messages.push(
       {

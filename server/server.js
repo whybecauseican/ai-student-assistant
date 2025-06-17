@@ -39,7 +39,7 @@ mongoose.connect(process.env.MONGO_URI, {
 });
 
 //api routes
-app.use('/api', chatStreamRoute);
+app.use('/chat', chatStreamRoute);
 
 //Start Server
 app.listen(process.env.PORT, '0.0.0.0', () => {
