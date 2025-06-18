@@ -1,5 +1,5 @@
 import express from 'express';
-import { handleChatStream } from '../controllers/chat-controllers/chatStreamController.js';
+import { handleChatStream } from '../controllers/chat-controllers/chat-stream-controller.js';
 // import { handleChatHistory } from '../controllers/chat/handleChatHistory.js';
 
 const router = express.Router();

@@ -2,6 +2,7 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import { ChatOpenAI } from "@langchain/openai";
+const vectorStoreId = process.env.OPENAI_VECTOR_STORE_ID;
 
 // ✅ OpenAI Configuration
 if (!process.env.OPENAI_API_KEY) {
@@ -31,7 +32,7 @@ export const basicModel = new ChatOpenAI({
 
 // Initialize LLM model with file search capability
 export const fileSearchModel = new ChatOpenAI({
-  modelName: "gpt-4",  // Using GPT-4 model
+  modelName: "gpt-4.1",  // Using GPT-4 model
   temperature: 0.7,
   maxTokens: 4096,
   streaming: false,
@@ -49,6 +50,6 @@ export const fileSearchModel = new ChatOpenAI({
     }
   }
 }).bindTools([
-  { type: "file_search", vector_store_ids: ["vs_68410c371a848191b0eb2c80823b2337"] },
+  { type: "file_search", vector_store_ids: [vectorStoreId] },
 ]);
 

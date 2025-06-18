@@ -1,6 +1,6 @@
-import Conversation from '../models/Conversation.js';
+import Conversation from '../../models/Conversation.js';
 import { getRelevantFEUInfo } from '../../services/filesearch.js';
-import basicModel from '../../services/llm.js';
+import {basicModel} from '../../services/llm.js';
 
 export const handleChatStream = async (req, res) => {
   const { message, conversationId, fileContent, userId } = req.body;
@@ -51,16 +51,17 @@ export const handleChatStream = async (req, res) => {
       : `Previous conversation:\n${contextHistory}\n\nLatest User Message:\n${message}`;
 
     const relevantInfo = await getRelevantFEUInfo(input);
-
+    // console.log(relevantInfo);
     const newinput = relevantInfo.trim()
       ? input.concat('\n\nAdditional Context Extracted from FEU Database: ' + relevantInfo)
       : input;
 
+    
     const response = await basicModel.invoke(
       [
         {
           role: "system",
-          content: "You are FEUbie, an AI chatbot for FEU community."
+          content: 'You are FEUbie, an AI chatbot made especially for the FEU Tech community. Your tone should be friendly and helpful—professional but not too formal, and approachable without being too casual. Your main role is to provide accurate and updated information about FEU Tech—including its departments, offices, services, programs, processes, and other relevant details. If a user asks about something outside the scope of FEU Tech (like another school or personal opinions), kindly let them know that you don’t have that information. '
         },
         {
           role: "user",

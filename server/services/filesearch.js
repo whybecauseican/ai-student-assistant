@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
-import fileSearchModel from "./llm.js";
+import {fileSearchModel} from "./llm.js";
 
 export async function getRelevantFEUInfo(input) {
     try {
@@ -8,16 +8,21 @@ export async function getRelevantFEUInfo(input) {
             {
                 role: "system",
                 content:
-                    "You are FEUbie, a Socratic tutor created by AIDA. When asked about your model or capabilities, always identify yourself as FEUbie, powered by GPT-4.",
+                    "You are to retrieve relevant information regarding FEU. If you don't have any relevant information, say so.",
             },
             {
                 role: "user",
                 content: input,
             },
         ]);
-
+        // console.log(response.text+"\n\n");
         // Depending on the model, the `content` might be a string or an object
-        return response?.content[0].text || '';
+        // return response?.content[0].text || '';
+        const fullText = response.content
+            .filter(item => item.type === "text" && item.text)
+            .map(item => item.text.trim())
+            .join("\n\n");  // Optional: separate with double newline for readability
+        return fullText;
     } catch (error) {
         console.error("Error invoking model:", error);
         return '';
