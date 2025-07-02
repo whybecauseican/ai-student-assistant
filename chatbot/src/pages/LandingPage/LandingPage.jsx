@@ -1,10 +1,41 @@
 import templatelogo from "../../assets/images/template-logo.png";
-
 import SignInButton from '../../features/auth/components/SignInButton';
 
-const LandingPage = () => {
+import { useNavigate } from "react-router-dom";
+import { useEffect } from 'react';
 
-    return (
+import { useAuth } from '../../features/auth/hooks/useAuth';
+
+const LandingPage = () => {
+  const navigate = useNavigate();
+  const { handleLogin, checkAuthStatus } = useAuth();
+
+  useEffect(() => {
+
+    // you can delete from here 
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+
+    const token = urlParams.get('token');
+    const email = urlParams.get('email');
+
+    const { isAuthenticated } = checkAuthStatus();
+
+    if (token && email) {
+      handleLogin(token, email);
+      return;
+    }
+
+    //to here since backend will handle this logic
+    // const { isAuthenticated } = checkAuthStatus();
+
+    if (isAuthenticated) {
+      navigate("/home");
+    }
+
+  }, [navigate, handleLogin, checkAuthStatus]);
+
+  return (
     <div className="flex flex-col w-full overflow-x-hidden">
       {/* Hero Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 min-h-screen">

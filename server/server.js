@@ -5,8 +5,10 @@ dotenv.config();
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
+import cookieParser from "cookie-parser";
 
-import chatStreamRoute from "./routes/chat-routes.js"
+import chatStreamRoutes from "./routes/chat-routes.js"
+import authRoutes from './routes/auth-routes.js';
 
 //Create instance of Express application
 const app = express();
@@ -27,6 +29,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(cookieParser);
 
 //Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI, {
@@ -39,7 +42,8 @@ mongoose.connect(process.env.MONGO_URI, {
 });
 
 //api routes
-app.use('/chat', chatStreamRoute);
+app.use('api/auth', authRoutes);
+app.use('api/chat', chatStreamRoutes);
 
 //Start Server
 app.listen(process.env.PORT, '0.0.0.0', () => {

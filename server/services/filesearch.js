@@ -15,9 +15,7 @@ export async function getRelevantFEUInfo(input) {
                 content: input,
             },
         ]);
-        // console.log(response.text+"\n\n");
-        // Depending on the model, the `content` might be a string or an object
-        // return response?.content[0].text || '';
+
         const fullText = response.content
             .filter(item => item.type === "text" && item.text)
             .map(item => item.text.trim())

@@ -3,8 +3,9 @@ import { getRelevantFEUInfo } from '../../services/filesearch.js';
 import {basicModel} from '../../services/llm.js';
 
 export const handleChatStream = async (req, res) => {
-  const { message, conversationId, fileContent, userId } = req.body;
-
+  const { message, conversationId, fileContent } = req.body;
+  const userId = req.user._id;//from middleware
+  
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');

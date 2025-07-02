@@ -12,12 +12,14 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@langchain/core": "^0.3.37",
+    "@langchain/openai": "^0.5.12",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.18.2",
-    "cors": "^2.8.5",
+    "jsonwebtoken": "^9.0.2",
     "mongodb": "^6.15.0",
-    "mongoose": "^8.10.0",
-    "@langchain/openai": "^0.5.12",
-    "@langchain/core": "^0.3.37"
+    "mongoose": "^8.10.0"
   }
 }
