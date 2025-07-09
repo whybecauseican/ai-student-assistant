@@ -1,11 +1,11 @@
-import Conversation from '../../models/Conversation.js';
+import Conversation from '../../models/conversation.js';
 import { getRelevantFEUInfo } from '../../services/filesearch.js';
-import {basicModel} from '../../services/llm.js';
+import { basicModel } from '../../services/llm.js';
 
 export const handleChatStream = async (req, res) => {
   const { message, conversationId, fileContent } = req.body;
   const userId = req.user._id;//from middleware
-  
+
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache');
   res.setHeader('Connection', 'keep-alive');
@@ -26,18 +26,18 @@ export const handleChatStream = async (req, res) => {
     let conversation = null;
 
     if (conversationId) {
-        conversation = await Conversation.findOne({ _id: conversationId });
-        if (conversation?.messages?.length > 0) {
-            lastMessages = conversation.messages.slice(-5).map(m => `${m.sender}: ${m.text}`);
-            contextHistory = lastMessages.join('\n');
-        }
+      conversation = await Conversation.findOne({ _id: conversationId });
+      if (conversation?.messages?.length > 0) {
+        lastMessages = conversation.messages.slice(-5).map(m => `${m.sender}: ${m.text}`);
+        contextHistory = lastMessages.join('\n');
+      }
     } else {
-        conversation = new Conversation({
-            userId: userId,
-            messages: [],
-            isNewConversation: true,
-            createdAt: new Date(),
-        });
+      conversation = new Conversation({
+        userId: userId,
+        messages: [],
+        isNewConversation: true,
+        createdAt: new Date(),
+      });
     }
 
     let fullResponse = '';
@@ -57,7 +57,7 @@ export const handleChatStream = async (req, res) => {
       ? input.concat('\n\nAdditional Context Extracted from FEU Database: ' + relevantInfo)
       : input;
 
-    
+
     const response = await basicModel.invoke(
       [
         {

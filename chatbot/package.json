@@ -1,8 +1,8 @@
 {
+  "type": "module",
   "name": "chatbot",
   "private": true,
   "version": "0.0.0",
-  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -16,7 +16,6 @@
     "react-router-dom": "^7.1.5",
     "tailwindcss": "^4.1.10",
     "lucide-react": "^0.474.0"
-
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",

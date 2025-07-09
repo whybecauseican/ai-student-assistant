@@ -6,6 +6,7 @@ import MainLayout from "./layouts/MainLayout";
 import LoadingScreen from "./pages/LoadingPage/LoadingPage";
 import ProtectedRoutes from "./features/auth/utils/ProtectedRoutes";
 
+import { AuthProvider } from "./features/auth/context/AuthContext";
 //Lazy loading page components
 const LandingPage = lazy(() => import("./pages/LandingPage/LandingPage"));
 const HomePage = lazy(() => import("./pages/HomePage/HomePage"));
@@ -14,29 +15,30 @@ const HomePage = lazy(() => import("./pages/HomePage/HomePage"));
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route
-          path="/login"
-          element={
-            <Suspense fallback={<LoadingScreen />}>
-              <LandingPage />
-            </Suspense>
-          }
-        />
-
-        <Route element={<ProtectedRoutes/>}>
+    <AuthProvider>
+      <Router>
+        <Routes>
           <Route
-          path="/"
-          element={
-            <MainLayout>
+            path="/login"
+            element={
               <Suspense fallback={<LoadingScreen />}>
-                <HomePage />
+                <LandingPage />
               </Suspense>
-            </MainLayout>
-          }
+            }
           />
-          {/* <Route
+
+          <Route element={<ProtectedRoutes />}>
+            <Route
+              path="/"
+              element={
+                <MainLayout>
+                  <Suspense fallback={<LoadingScreen />}>
+                    <HomePage />
+                  </Suspense>
+                </MainLayout>
+              }
+            />
+            {/* <Route
             path="/chatbot"
             element={
               <MainLayout>
@@ -56,12 +58,14 @@ function App() {
               </MainLayout>
             }
           /> */}
-        
-        </Route>
+
+          </Route>
 
 
-      </Routes>
-    </Router>
+        </Routes>
+      </Router>
+    </AuthProvider>
+
   );
 }
 

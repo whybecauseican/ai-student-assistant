@@ -1,7 +1,9 @@
 import { ChevronRight } from 'lucide-react';
 import { useEffect } from 'react';
+// import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../features/auth/hooks/useAuth';
+// import { useAuth } from '../../features/auth/hooks/useAuth';
+// import { AuthContext } from '../context/AuthContext.js';
 
 // Menu card component
 const MenuCard = ({ title, description, icon }) => (
@@ -42,8 +44,10 @@ const Header = () => (
 );
 
 const HomePage = () => {
-  const navigate = useNavigate();
-  const { checkAuthStatus } = useAuth();
+  // const navigate = useNavigate();
+  // const { checkAuthStatus } = useAuth();
+  // const { refresh } = useContext()
+  // const { isAuthenticated, refresh } = useContext(AuthContext);
 
   const menuItems = [
     {
@@ -79,40 +83,42 @@ const HomePage = () => {
   ];
 
   useEffect(() => {
-    const { isAuthenticated, token, email } = checkAuthStatus();
-    // const { isAuthenticated } = checkAuthStatus();
+    // refreshAuth();
+    //   // const { isAuthenticated, token, email } = checkAuthStatus();
+    //   // const { isAuthenticated } = checkAuthStatus();
 
-    if (!isAuthenticated) {
-      // Redirect to landing if not authenticated
-      navigate("/");
-      return;
-    }
 
-    const profile = localStorage.getItem("userProfile");
-    if (profile) {
-      const parsedProfile = JSON.parse(profile);
-      // Extract email and name from the parsed profile
-      const userProfile = {
-        email: parsedProfile.email,
-        name: parsedProfile.complete_name || parsedProfile.first_name || parsedProfile.name || '',
-        course: parsedProfile.degree || parsedProfile.degree_spell_out || '',
-      };
-      // Send to backend to create/find user
-      fetch('/api/auth/microsoft', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(userProfile)
-      })
-        .then(res => res.json())
-        .then(user => {
-          if (user && user.userId) {
-            localStorage.setItem('userId', user.userId);
-          }
-        });
-    } else {
-      console.warn("⚠️ No user profile found in session.");
-    }
-  }, [navigate, checkAuthStatus]);
+    //   if (!isAuthenticated) {
+    //     // Redirect to landing if not authenticated
+    //     navigate("/login");
+    //     return;
+    //   }
+
+    //   // const profile = localStorage.getItem("userProfile");
+    //   // if (profile) {
+    //   //   const parsedProfile = JSON.parse(profile);
+    //   //   // Extract email and name from the parsed profile
+    //   //   const userProfile = {
+    //   //     email: parsedProfile.email,
+    //   //     name: parsedProfile.complete_name || parsedProfile.first_name || parsedProfile.name || '',
+    //   //     course: parsedProfile.degree || parsedProfile.degree_spell_out || '',
+    //   //   };
+    //   //   // Send to backend to create/find user
+    //   //   fetch('/api/auth/microsoft', {
+    //   //     method: 'POST',
+    //   //     headers: { 'Content-Type': 'application/json' },
+    //   //     body: JSON.stringify(userProfile)
+    //   //   })
+    //   //     .then(res => res.json())
+    //   //     .then(user => {
+    //   //       if (user && user.userId) {
+    //   //         localStorage.setItem('userId', user.userId);
+    //   //       }
+    //   //     });
+    //   // } else {
+    //   //   console.warn("⚠️ No user profile found in session.");
+    //   // }
+  }, []);
 
   return (
     <div className="bg-gray-50 px-8 py-6 h-screen overflow-y-auto">

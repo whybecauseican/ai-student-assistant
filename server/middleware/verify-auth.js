@@ -1,8 +1,11 @@
 import jwt from 'jsonwebtoken';
+import Session from '../models/session.js';
+import User from '../models/user.js';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
 export const verifyAuth = async (req, res, next) => {
+  //change so that token will be from the header instead of accessing the cookies 
   const token = req.cookies.auth_token;
 
   if (!token) {

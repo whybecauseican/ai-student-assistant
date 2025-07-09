@@ -1,11 +1,13 @@
 import { LogIn } from "lucide-react";
+import { useAuth } from '../hooks/useAuth';
 
 const SignInButton = () => {
+  const { handleLogin } = useAuth();
+
   return (
     <button
       onClick={() => {
-        const currentUrl = encodeURIComponent(window.location.href);
-        window.open(`api/auth/login?redirect_uri=${currentUrl}`, "_self");
+        handleLogin()
       }}
       className="px-6 md:px-8 py-3 md:py-4 text-base md:text-lg bg-emerald  
       hover:bg-[#005a30] text-white rounded-lg transition-colors duration-300 

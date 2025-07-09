@@ -11,10 +11,10 @@ export default defineConfig({
 
   server: {
     host: '0.0.0.0', // Changed back to allow all network interfaces
-    port: 3000,    
+    port: 5000,
     proxy: {
       "/api": {
-        target: "http://172.31.6.49:5001",
+        target: "http://172.31.6.49:3000",
         changeOrigin: true,
         secure: false,
         ws: true,
@@ -29,7 +29,28 @@ export default defineConfig({
             console.log('Received Response:', proxyRes.statusCode, req.url);
           });
         }
+      },
+      '/home': {
+        target: 'http://172.31.6.49:3000',
+        changeOrigin: true,
+        secure: false,
+        ws: true,
+        rewrite: path => path.replace(/^\/home/, ''), // Strip /home before forwarding
+        configure: (proxy, _options) => {
+          proxy.on('error', (err, _req, _res) => {
+            console.error('Proxy error:', err);
+          });
+
+          proxy.on('proxyReq', (proxyReq, req, _res) => {
+            console.log('Sending Request:', req.method, req.url);
+          });
+
+          proxy.on('proxyRes', (proxyRes, req, _res) => {
+            console.log('Received Response:', proxyRes.statusCode, req.url);
+          });
+        }
       }
+
       // ,
       // "/chat-stream": {
       //   target: "http://172.31.6.49:5001",

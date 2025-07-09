@@ -14,6 +14,7 @@ export const startLogin = (req, res) => {
   if (!redirect_uri) return res.status(400).send('Missing redirect_uri');
 
   const loginURL = `${PARENT_LOGIN_URL}?redirect_uri=${encodeURIComponent(redirect_uri)}`;
+
   res.redirect(loginURL);
 };
 
@@ -28,9 +29,8 @@ export const handleCallback = async (req, res) => {
 
     // Optional: validate redirect_uri against a whitelist
     const allowedRedirects = [
-      'http://localhost:5173',
-      'http://localhost:5174',
-      'https://feutech-client.com'
+      'http://localhost:5000',
+      'http://172.31.6.49:5000',
     ];
 
     if (!allowedRedirects.some(uri => redirect_uri.startsWith(uri))) {
@@ -60,6 +60,8 @@ export const handleCallback = async (req, res) => {
         // Add more fields if you want: e.g. canvas_id, specialization, etc.
       });
     }
+    // Do we need this: ?
+    // window.history.replaceState({}, document.title, window.location.pathname);
 
     const jwtPayload = { sessionId: session._id };
     const jwtToken = jwt.sign(jwtPayload, JWT_SECRET, { expiresIn: '1h' });
@@ -78,8 +80,71 @@ export const handleCallback = async (req, res) => {
   }
 };
 
+//for testing unifiedLogin
+export const unifiedLogin = async (req, res) => {
+  const { redirect_uri, token, email } = req.query;
+
+  //hardcoded redirect_uri for testing
+  // redirect_uri = 'http://172.31.6.49:5000';
+  if (!redirect_uri) return res.status(400).send('Missing redirect_uri');
+
+  // If token and email exist, you're in callback mode
+  if (token && email) {
+    try {
+      const allowedRedirects = [
+        'http://localhost:5173',
+        'http://localhost:5174',
+        'http://172.31.6.49:5000',
+        // 'https://feutech-client.com'
+      ];
+
+      if (!allowedRedirects.some(uri => redirect_uri.startsWith(uri))) {
+        return res.status(400).send('Invalid redirect_uri');
+      }
+
+      let session = await Session.findOne({ email });
+      if (!session) {
+        session = await Session.create({ email, token });
+      }
+
+      let user = await User.findOne({ email });
+      if (!user) {
+        const response = await fetch(`https://edith.feutech.edu.ph/api/v1/account/user?access_token=${token}&identification=${email}`);
+        const userData = await response.json();
+
+        user = await User.create({
+          email,
+          name: userData.complete_name || '',
+          course: userData.degree || ''
+        });
+      }
+
+      const jwtPayload = { sessionId: session._id };
+      const jwtToken = jwt.sign(jwtPayload, JWT_SECRET, { expiresIn: '1h' });
+
+      res.cookie('auth_token', jwtToken, {
+        httpOnly: true,
+        secure: false,
+        sameSite: 'Lax',
+        maxAge: 24 * 60 * 60 * 1000,
+      });
+
+      return res.redirect(redirect_uri);
+    } catch (error) {
+      console.error('Login callback failed:', error);
+      return res.status(500).send('Internal server error');
+    }
+  }
+
+  // Otherwise, redirect to parent login URL
+  const loginURL = `${PARENT_LOGIN_URL}?redirect_uri=${encodeURIComponent(req.originalUrl)}`;
+  // const loginURL = `${PARENT_LOGIN_URL}`;
+
+  return res.redirect(loginURL);
+};
+
 export const getMe = (req, res) => {
-  const { email,name } = req.user;
+  const { email, name } = req.user;
 
   try {
     res.json({
@@ -96,23 +161,87 @@ export const getMe = (req, res) => {
   }
 };
 
-export const logoutUser = async(req, res) => {
+export const logoutUser = async (req, res) => {
   try {
     // Remove session from DB
     const sessionId = req.session._id; // or req.session.id
-
     await Session.deleteOne({ _id: sessionId });
 
     res.clearCookie('auth_token', {
       httpOnly: true,
       secure: false, // set to true in production
-      sameSite: 'Strict',
+      sameSite: 'Lax', //not sure about this
     });
 
-    res.json({ message: 'Logged out successfully' });
+    const logoutUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=http://172.31.6.49:5000/";
+    return res.redirect(logoutUrl);
   } catch (error) {
     console.error('Logout failed:', error);
     res.status(500).json({ message: 'Logout failed' });
   }
 };
 
+// NEW: Check authentication status without middleware
+export const checkAuthStatus = async (req, res) => {
+  try {
+    const token = req.cookies.auth_token;
+
+    if (!token) {
+      return res.status(200).json({
+        isAuthenticated: false,
+        user: null
+      });
+    }
+
+    try {
+      const decoded = jwt.verify(token, JWT_SECRET);
+      const sessionId = decoded.sessionId;
+
+      if (!sessionId) {
+        return res.status(200).json({
+          isAuthenticated: false,
+          user: null
+        });
+      }
+
+      const session = await Session.findById(sessionId);
+      if (!session) {
+        return res.status(200).json({
+          isAuthenticated: false,
+          user: null
+        });
+      }
+
+      const user = await User.findOne({ email: session.email });
+      if (!user) {
+        return res.status(200).json({
+          isAuthenticated: false,
+          user: null
+        });
+      }
+
+      return res.status(200).json({
+        isAuthenticated: true,
+        user: {
+          email: user.email,
+          name: user.name
+        }
+      });
+
+    } catch (jwtError) {
+      // Invalid or expired token
+      return res.status(200).json({
+        isAuthenticated: false,
+        user: null
+      });
+    }
+
+  } catch (error) {
+    console.error('Auth status check error:', error);
+    return res.status(500).json({
+      message: 'Internal server error',
+      isAuthenticated: false,
+      user: null
+    });
+  }
+};

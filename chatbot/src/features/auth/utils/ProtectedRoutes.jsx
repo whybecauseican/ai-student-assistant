@@ -1,11 +1,19 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.js';
+import { AuthContext } from '../context/AuthContext.jsx';
+import { useContext } from 'react';
 
 const ProtectedRoutes = () => {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { isAuthenticated } = useContext(AuthContext);
 
-  if (isLoading) return null; 
-  return isAuthenticated ? <Outlet /> : <Navigate to="/login" />;
+  console.log('🛡️ ProtectedRoutes state:', { isAuthenticated });
+
+  if (!isAuthenticated) {
+    console.log('🛡️ User not authenticated, redirecting to /login');
+    return <Navigate to="/login" />;
+  }
+
+  console.log('🛡️ User authenticated, rendering protected content');
+  return <Outlet />;
 };
 
 export default ProtectedRoutes;

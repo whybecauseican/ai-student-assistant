@@ -1,0 +1,45 @@
+import { createContext, useEffect, useState, useCallback } from 'react';
+
+import { authService } from '../services/authService'; // assuming it returns { user } or null
+
+export const AuthContext = createContext();
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null); // null = not checked yet
+  const [isLoading, setIsLoading] = useState(true);
+
+  const refreshAuth = useCallback(async () => {
+    console.log('🔍 Starting auth check...');
+    setIsLoading(true);
+    try {
+      const result = await authService.checkAuth();
+      console.log('🔍 Auth check result:', result);
+      
+      if (result) {
+        setUser(result);
+        console.log('✅ User authenticated:', result);
+      } else {
+        setUser(null);
+        console.log('❌ User not authenticated');
+      }
+    } catch (err) {
+      console.error('❌ Auth check failed:', err);
+      setUser(null);
+    } finally {
+      setIsLoading(false);
+      console.log('🔍 Auth check completed');
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshAuth();
+  }, [refreshAuth]);
+
+  console.log('🔍 AuthContext state:', { user, isAuthenticated: !!user, isLoading });
+
+  return (
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, refreshAuth }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};

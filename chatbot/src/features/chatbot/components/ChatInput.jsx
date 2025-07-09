@@ -7,7 +7,7 @@ const InputChatBox = ({ input, setInput, handleSendMessage, onStreamingResponse,
   const [isUploading, setIsUploading] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  
+
   const submitLock = useRef(false);
   const requestInProgress = useRef(false);
   const textareaRef = useRef(null);
@@ -357,6 +357,7 @@ const InputChatBox = ({ input, setInput, handleSendMessage, onStreamingResponse,
     }
   };
 
+  // set input and changes teh height of textbox depending on chat
   const handleInputChange = (e) => {
     setInput(e.target.value);
 
@@ -449,7 +450,7 @@ const InputChatBox = ({ input, setInput, handleSendMessage, onStreamingResponse,
           </div>
         )} */}
 
-        {/*Pop up contianer for the */}
+        {/*Pop up contianer for the files*/}
         {files.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-2 p-2 bg-gray-50 rounded-md">
             {files.map((file, index) => (

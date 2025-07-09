@@ -1,39 +1,15 @@
 import { Home, Plus, List } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useEffect } from "react";
 
 import userProfile from "../assets/images/default-pic.png";
 
-// import { useAuth } from "../features/auth/hooks/useAuth";
-
-// import SignOutButton from "../features/auth/components/SignOutButton";
+import SignOutButton from "../features/auth/components/SignOutButton";
 
 const SideNav = () => {
     const navigate = useNavigate();
-    // const { handleLogin } = useAuth();
-
-    // Update login logic to handle session cleanup
-    // useEffect(() => {
-    //     const queryString = window.location.search;
-    //     const urlParams = new URLSearchParams(queryString);
-
-    //     const token = urlParams.get('token');
-    //     const email = urlParams.get('email');
-
-    //     if (token && email) {
-    //         handleLogin(token, email);
-    //     }
-    // }, [navigate, handleLogin]);
 
     return (
         <aside className="hidden md:flex w-64 bg-white shadow-lg border-r border-gray-300 p-6 flex flex-col space-y-6 flex-none h-full justify-between animate-slide-in-left transition-all duration-500">
-            {/* <style>{`
-              @keyframes slide-in-left {
-                from { transform: translateX(-100px); opacity: 0; }
-                to { transform: translateX(0); opacity: 1; }
-              }
-              .animate-slide-in-left { animation: slide-in-left 0.5s cubic-bezier(0.4,0,0.2,1); }
-            `}</style> */}
             <div>
                 {/* Profile picture with hover animation */}
                 <div className="flex flex-col items-center group">
@@ -53,7 +29,7 @@ const SideNav = () => {
                     <NavItem icon={List} label="Chat History" onClick={() => navigate('/chat-history')} />
                 </nav>
             </div>
-            {/* <SignOutButton /> */}
+            <SignOutButton />
         </aside>
     );
 };

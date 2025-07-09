@@ -2,38 +2,41 @@ import templatelogo from "../../assets/images/template-logo.png";
 import SignInButton from '../../features/auth/components/SignInButton';
 
 import { useNavigate } from "react-router-dom";
-import { useEffect } from 'react';
+import { useEffect, useContext } from 'react';
 
-import { useAuth } from '../../features/auth/hooks/useAuth';
+// import { useAuth } from '../../features/auth/hooks/useAuth';
+import { AuthContext } from '../../features/auth/context/AuthContext.jsx';
 
 const LandingPage = () => {
   const navigate = useNavigate();
-  const { handleLogin, checkAuthStatus } = useAuth();
+  // const { handleLogin } = useAuth();
+  const { isAuthenticated, refreshAuth } = useContext(AuthContext);
 
   useEffect(() => {
-
+    // refreshAuth();
     // you can delete from here 
-    const queryString = window.location.search;
-    const urlParams = new URLSearchParams(queryString);
+    // const queryString = window.location.search;
+    // const urlParams = new URLSearchParams(queryString);
 
-    const token = urlParams.get('token');
-    const email = urlParams.get('email');
+    // const token = urlParams.get('token');
+    // const email = urlParams.get('email');
 
-    const { isAuthenticated } = checkAuthStatus();
 
-    if (token && email) {
-      handleLogin(token, email);
-      return;
-    }
+
+    // if (token && email) {
+    //   handleLogin(token, email);
+    //   return;
+    // }
 
     //to here since backend will handle this logic
     // const { isAuthenticated } = checkAuthStatus();
+    // const { isAuthenticated } = checkAuthStatus();
 
     if (isAuthenticated) {
-      navigate("/home");
+      navigate("/");
     }
 
-  }, [navigate, handleLogin, checkAuthStatus]);
+  }, [navigate, isAuthenticated]);
 
   return (
     <div className="flex flex-col w-full overflow-x-hidden">
