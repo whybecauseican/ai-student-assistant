@@ -13,7 +13,8 @@ export const startLogin = (req, res) => {
 
   if (!redirect_uri) return res.status(400).send('Missing redirect_uri');
 
-  const loginURL = `${PARENT_LOGIN_URL}?redirect_uri=${encodeURIComponent(redirect_uri)}`;
+  // const loginURL = `${PARENT_LOGIN_URL}?redirect_uri=${encodeURIComponent(redirect_uri)}`;
+  const loginURL = `${PARENT_LOGIN_URL}`;
 
   res.redirect(loginURL);
 };
@@ -21,16 +22,19 @@ export const startLogin = (req, res) => {
 // callback to handle creation of session in AIDA server
 export const handleCallback = async (req, res) => {
   try {
-    const { token, email, redirect_uri } = req.query;
+    // const { token, email, redirect_uri } = req.query;
+    const { token, email } = req.query;
 
+    //hardcoded for now; redirect uri for website
+    const redirect_uri = 'http://172.31.6.49:3000';
     if (!token || !email || !redirect_uri) {
       return res.status(400).send('Missing token, email, or redirect_uri');
     }
 
     // Optional: validate redirect_uri against a whitelist
     const allowedRedirects = [
-      'http://localhost:5000',
-      'http://172.31.6.49:5000',
+      'http://localhost:3000',
+      'http://172.31.6.49:3000',
     ];
 
     if (!allowedRedirects.some(uri => redirect_uri.startsWith(uri))) {
@@ -173,7 +177,7 @@ export const logoutUser = async (req, res) => {
       sameSite: 'Lax', //not sure about this
     });
 
-    const logoutUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=http://172.31.6.49:5000/";
+    const logoutUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=http://172.31.6.49:3000/";
     return res.redirect(logoutUrl);
   } catch (error) {
     console.error('Logout failed:', error);

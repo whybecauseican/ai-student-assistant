@@ -24,7 +24,7 @@ const SideNav = () => {
 
                 {/* Navigation  */}
                 <nav className="flex flex-col space-y-3">
-                    <NavItem icon={Home} label="Home" onClick={() => navigate('/home')} />
+                    <NavItem icon={Home} label="Home" onClick={() => navigate('/')} />
                     <NavItem icon={Plus} label="New Chat" onClick={() => navigate('/chatbot')} />
                     <NavItem icon={List} label="Chat History" onClick={() => navigate('/chat-history')} />
                 </nav>

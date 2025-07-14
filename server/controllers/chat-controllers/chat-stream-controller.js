@@ -113,3 +113,53 @@ export const handleChatStream = async (req, res) => {
     res.end();
   }
 };
+
+// Handler to fetch a specific conversation by convoId
+export const getChatHistoryByConvoId = async (req, res) => {
+  try {
+    const { convoId } = req.params;
+    const userId = req.user._id;//from middleware
+
+    if (!convoId) {
+      return res.status(400).json({ error: "Conversation ID is required" });
+    }
+
+    const chatHistory = await Conversation.findOne({
+      CONVO_ID: convoId,
+      userId: userId,
+    });
+
+    if (!chatHistory) {
+      return res.json({ messages: [], start_time: new Date().toISOString() });
+    }
+
+    return res.json({
+      messages: chatHistory.messages,
+      start_time: chatHistory.createdAt,
+    });
+  } catch (error) {
+    console.error("❌ Error fetching chat history by convoId:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};
+
+export const getAllChatHistoryByUser = async (req, res) => {
+  try {
+    const userId = req.user._id;//from middleware
+
+    if (!userId) {
+      return res.status(400).json({ error: "userId is required" });
+    }
+
+    const chatHistory = await Conversation.find({
+      userId,
+      retentionPolicy: { $ne: "archive" },
+      isDeleted: false,
+    }).sort({ createdAt: -1 });
+
+    return res.json(chatHistory || []);
+  } catch (error) {
+    console.error("❌ Error fetching all chat history for user:", error);
+    return res.status(500).json({ error: "Internal server error" });
+  }
+};

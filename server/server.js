@@ -10,7 +10,7 @@ import cookieParser from "cookie-parser";
 import chatStreamRoutes from "./routes/chat-routes.js"
 import authRoutes from './routes/auth-routes.js';
 
-//for testing
+//for testing; delete later
 // import testAuth from './routes/test-auth.js'
 import { testHandleCallback, unifiedLogin } from "./routes/test-auth.js";
 
@@ -21,7 +21,7 @@ const app = express();
 //Apply Middleware
 
 const allowedOrigins = [
-  'http://172.31.6.49:5000',
+  'http://172.31.6.49:3000',
   'https://edith.feutech.edu.ph'
 ];
 
@@ -62,7 +62,7 @@ mongoose.connect(process.env.MONGO_URI, {
 app.use('/api/auth', authRoutes);
 app.use('/api/chat', chatStreamRoutes);
 
-//for testing
+//for testing; delete later
 app.get('/', unifiedLogin);
 
 //Start Server

@@ -11,10 +11,10 @@ export default defineConfig({
 
   server: {
     host: '0.0.0.0', // Changed back to allow all network interfaces
-    port: 5000,
+    port: 3000,
     proxy: {
       "/api": {
-        target: "http://172.31.6.49:3000",
+        target: "http://172.31.6.49:5000",
         changeOrigin: true,
         secure: false,
         ws: true,
@@ -31,7 +31,7 @@ export default defineConfig({
         }
       },
       '/home': {
-        target: 'http://172.31.6.49:3000',
+        target: 'http://172.31.6.49:5000',
         changeOrigin: true,
         secure: false,
         ws: true,

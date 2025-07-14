@@ -3,9 +3,9 @@ export const authService = {
   login() {
     try {
       const redirectUri = window.location.origin;
-      // window.location.replace(`/api/auth/login?redirect_uri=${encodeURIComponent(redirectUri)}`);
+      window.location.replace(`/api/auth/login?redirect_uri=${encodeURIComponent(redirectUri)}`);
       //for testing 
-      window.location.replace(`/home/?redirect_uri=${encodeURIComponent(redirectUri)}`);
+      // window.location.replace(`/home/?redirect_uri=${encodeURIComponent(redirectUri)}`);
     } catch (error) {
       console.error("Login error:", error);
       throw error;
