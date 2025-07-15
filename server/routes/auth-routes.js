@@ -13,6 +13,6 @@ router.get('/callback', handleCallback); //callback after successful login; pass
 // router.get('/login', unifiedLogin);
 router.get('/status', checkAuthStatus); // check authentication status without middleware
 router.get('/me', verifyAuth, getMe);
-router.get('/logout', verifyAuth, logoutUser);
+router.post('/logout', verifyAuth, logoutUser);
 
 export default router;

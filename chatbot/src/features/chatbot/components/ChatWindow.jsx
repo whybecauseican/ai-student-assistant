@@ -142,7 +142,7 @@ const markdownComponents = {
     h1: ({ node, ...props }) => <h1 className="text-xl font-bold mb-4" {...props} />,
     h2: ({ node, ...props }) => <h2 className="text-lg font-bold mb-3" {...props} />,
     h3: ({ node, ...props }) => <h3 className="text-md font-bold mb-2" {...props} />,
-    p: ({ node, ...props }) => <p className="mb-4" {...props} />,
+    p: ({ node, ...props }) => <p className="pt-1 pb-2" {...props} />,
     table: ({ node, ...props }) => (
         <div className="overflow-x-auto my-4">
             <table className="min-w-full border-collapse border-2 border-gray-500 table-auto" {...props} />
@@ -226,7 +226,7 @@ const Message = ({ message }) => {
     return (
         <div className={`flex ${message.sender === "user" ? "justify-end" : "justify-start"}`}>
             {message.sender === "bot" && (
-                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center mr-2 flex-shrink-0 bg-gray-transparent">
+                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center mt-1 mr-2 flex-shrink-0 bg-gray-transparent">
                     {/* <span className="font-bold text-xs text-green-300">Test</span> */}
                     <img
                         src={tempLogo}
@@ -248,12 +248,12 @@ const Message = ({ message }) => {
                         : "bg-white text-gray-800 shadow-md"
                         } ${message.isUploading ? "opacity-50" : ""}`}
                 >
-                    {message.fileName && (
+                    {/* {message.fileName && (
                         <div className="flex items-center gap-2 mb-2 p-2 bg-gray-100 rounded">
                             <File className="w-4 h-4" />
                             <span className="text-sm font-medium">{message.fileName}</span>
                         </div>
-                    )}
+                    )} */}
                     <div className={message.sender === "user" ? "text-white" : "text-gray-800"}>
                         {(message.format === 'markdown' || message.sender === "bot") ? (
                             <div className="prose dark:prose-invert max-w-none overflow-x-auto">
@@ -269,12 +269,12 @@ const Message = ({ message }) => {
                             <p className="break-words whitespace-pre-wrap">{message.text}</p>
                         )}
                     </div>
-                    {message.fileContent && (
+                    {/* {message.fileContent && (
                         <div className="mt-2 p-2 bg-gray-100 rounded text-sm text-gray-700">
                             <p className="font-medium">File Content:</p>
                             <p className="mt-1">{message.fileContent}</p>
                         </div>
-                    )}
+                    )} */}
                 </div>
             )}
         </div>

@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const result = await authService.checkAuth();
       console.log('🔍 Auth check result:', result);
-      
+
       if (result) {
         setUser(result);
         console.log('✅ User authenticated:', result);
@@ -33,6 +33,19 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     refreshAuth();
+  }, [refreshAuth]);
+
+  // 🔄 Listen for logout from other tabs
+  useEffect(() => {
+    const handleStorage = (e) => {
+      if (e.key === 'logout') {
+        console.log('🧭 Detected logout from another tab, refreshing auth...');
+        refreshAuth();
+      }
+    };
+
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, [refreshAuth]);
 
   console.log('🔍 AuthContext state:', { user, isAuthenticated: !!user, isLoading });

@@ -8,6 +8,16 @@ const InputChatBox = ({ isLoading, submitInput }) => {
 
     const textareaRef = useRef(null);
 
+    useEffect(() => {
+        const textarea = textareaRef.current;
+        if (textarea) {
+            textarea.style.height = 'auto';
+            const newHeight = Math.min(textarea.scrollHeight, 120);
+            textarea.style.height = newHeight + 'px';
+            textarea.style.overflowY = textarea.scrollHeight > 120 ? 'auto' : 'hidden';
+        }
+    }, [input]);
+
     const handleSubmit = async (e) => {
         if (e) e.preventDefault();
 
@@ -24,19 +34,19 @@ const InputChatBox = ({ isLoading, submitInput }) => {
         // setInput(e.target.value);
         setInput(e.target.value);
 
-        const textarea = textareaRef.current;
-        if (textarea) {
-            textarea.style.height = 'auto'; // Reset height
-            const newHeight = Math.min(textarea.scrollHeight, 120);
-            textarea.style.height = newHeight + 'px';
+        // const textarea = textareaRef.current;
+        // if (textarea) {
+        //     textarea.style.height = 'auto'; // Reset height
+        //     const newHeight = Math.min(textarea.scrollHeight, 120);
+        //     textarea.style.height = newHeight + 'px';
 
-            // Only show scroll when at max height
-            if (textarea.scrollHeight > 120) {
-                textarea.style.overflowY = 'auto';
-            } else {
-                textarea.style.overflowY = 'hidden';
-            }
-        }
+        //     // Only show scroll when at max height
+        //     if (textarea.scrollHeight > 120) {
+        //         textarea.style.overflowY = 'auto';
+        //     } else {
+        //         textarea.style.overflowY = 'hidden';
+        //     }
+        // }
     };
 
     // Clean up function to reset locks on unmount
@@ -88,14 +98,21 @@ const InputChatBox = ({ isLoading, submitInput }) => {
             setInput(textBeforeCursor + '\n' + textAfterCursor);
 
             // Use requestAnimationFrame for better performance
-            requestAnimationFrame(() => {
-                const textarea = e.target;
-                if (textarea) {
-                    textarea.selectionStart = cursorPosition + 1;
-                    textarea.selectionEnd = cursorPosition + 1;
-                    textarea.focus();
-                }
-            });
+            // requestAnimationFrame(() => {
+            //     const textarea = textareaRef.current;
+            //     if (textarea) {
+            //         // Set cursor to new line position
+            //         textarea.selectionStart = textarea.selectionEnd = cursorPosition + 1;
+
+            //         // Manually trigger resizing logic
+            //         textarea.style.height = 'auto';
+            //         const newHeight = Math.min(textarea.scrollHeight, 120);
+            //         textarea.style.height = newHeight + 'px';
+            //         textarea.style.overflowY = textarea.scrollHeight > 120 ? 'auto' : 'hidden';
+
+            //         textarea.focus();
+            //     }
+            // });
         }
     };
 

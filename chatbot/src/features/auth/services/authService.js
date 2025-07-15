@@ -34,12 +34,36 @@ export const authService = {
   //   }
   // },
 
-  logout() {
+  // logout() {
+  //   try {
+  //     window.location.replace(`/api/auth/logout`);
+  //   } catch (error) {
+  //     console.error("Login error:", error);
+  //     throw error;
+  //   }
+  // },
+  async logout() {
     try {
-      window.location.replace(`/api/auth/logout`);
+      // Step 1: Call backend logout API
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include", // Include cookies in request
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to logout from backend");
+      }
+
+      // Step 2: Notify other tabs to logout
+      localStorage.setItem('logout', Date.now());
+
+      // Step 3: Redirect to Microsoft logout
+      const logoutUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=http://172.31.6.49:3000/";
+      window.location.href = logoutUrl;
+
     } catch (error) {
-      console.error("Login error:", error);
-      throw error;
+      console.error("Logout error:", error);
+      // Optionally show a toast or alert to the user
     }
   },
 

@@ -70,7 +70,7 @@ const Chatbot = () => {
     // }, [navigate, checkAuthStatus]);
 
     // useEffect(() => {
-        
+
     // }, [navigate]);
     // const {
     //     messages,

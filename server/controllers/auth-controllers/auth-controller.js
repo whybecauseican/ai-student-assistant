@@ -68,7 +68,7 @@ export const handleCallback = async (req, res) => {
     // window.history.replaceState({}, document.title, window.location.pathname);
 
     const jwtPayload = { sessionId: session._id };
-    const jwtToken = jwt.sign(jwtPayload, JWT_SECRET, { expiresIn: '1h' });
+    const jwtToken = jwt.sign(jwtPayload, JWT_SECRET, { expiresIn: '1d' });
 
     res.cookie('auth_token', jwtToken, {
       httpOnly: true,
@@ -165,25 +165,48 @@ export const getMe = (req, res) => {
   }
 };
 
+// export const logoutUser = async (req, res) => {
+//   try {
+//     // Remove session from DB
+//     const sessionId = req.session._id; // or req.session.id
+//     await Session.deleteOne({ _id: sessionId });
+
+//     res.clearCookie('auth_token', {
+//       httpOnly: true,
+//       secure: false, // set to true in production
+//       sameSite: 'Lax', //not sure about this
+//     });
+
+//     const logoutUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=http://172.31.6.49:3000/";
+//     return res.redirect(logoutUrl);
+//   } catch (error) {
+//     console.error('Logout failed:', error);
+//     res.status(500).json({ message: 'Logout failed' });
+//   }
+// };
 export const logoutUser = async (req, res) => {
   try {
-    // Remove session from DB
-    const sessionId = req.session._id; // or req.session.id
-    await Session.deleteOne({ _id: sessionId });
+    // Remove session
+    const sessionId = req.session?._id;
+    if (sessionId) {
+      await Session.deleteOne({ _id: sessionId });
+    }
 
+    // Clear cookie
     res.clearCookie('auth_token', {
       httpOnly: true,
-      secure: false, // set to true in production
-      sameSite: 'Lax', //not sure about this
+      secure: false, // true in production
+      sameSite: 'Lax',
     });
 
-    const logoutUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=http://172.31.6.49:3000/";
-    return res.redirect(logoutUrl);
+    // ✅ Don't redirect — just send success
+    return res.sendStatus(204);
   } catch (error) {
     console.error('Logout failed:', error);
     res.status(500).json({ message: 'Logout failed' });
   }
 };
+
 
 // NEW: Check authentication status without middleware
 export const checkAuthStatus = async (req, res) => {
