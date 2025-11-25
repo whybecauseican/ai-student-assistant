@@ -57,8 +57,9 @@ export const authService = {
       // Step 2: Notify other tabs to logout
       localStorage.setItem('logout', Date.now());
 
-      // Step 3: Redirect to Microsoft logout
-      const logoutUrl = "https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=http://172.31.6.49:3000/";
+      // Step 3: Redirect to Microsoft logout (if configured)
+      const redirectUri = import.meta.env.VITE_FRONTEND_URL || window.location.origin;
+      const logoutUrl = `https://login.microsoftonline.com/common/oauth2/v2.0/logout?post_logout_redirect_uri=${encodeURIComponent(redirectUri)}/`;
       window.location.href = logoutUrl;
 
     } catch (error) {
@@ -83,20 +84,20 @@ export const authService = {
 
   async checkAuth() {
     try {
-      console.log('🌐 Making auth status request to /api/auth/status');
+      // console.log('🌐 Making auth status request to /api/auth/status');
       const response = await fetch('/api/auth/status', { credentials: 'include' });
-      console.log('🌐 Auth status response:', response.status, response.statusText);
+      // console.log('🌐 Auth status response:', response.status, response.statusText);
 
       if (!response.ok) {
-        console.log('🌐 Auth status response not ok:', response.status);
+        // console.log('🌐 Auth status response not ok:', response.status);
         throw new Error('Failed to check authentication status');
       }
 
       const result = await response.json();
-      console.log('🌐 Auth status result:', result);
+      // console.log('🌐 Auth status result:', result);
 
       const returnValue = result.isAuthenticated ? result.user : null;
-      console.log('🌐 Returning from checkAuth:', returnValue);
+      // console.log('🌐 Returning from checkAuth:', returnValue);
       return returnValue;
     } catch (error) {
       console.error("🌐 Auth check error:", error);

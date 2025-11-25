@@ -11,7 +11,10 @@ import { AuthProvider } from "./features/auth/context/AuthContext";
 const LandingPage = lazy(() => import("./pages/LandingPage/LandingPage"));
 const HomePage = lazy(() => import("./pages/HomePage/HomePage"));
 const Chatbot = lazy(() => import("./pages/ChatWindowPage/ChatWindowPage"));
-// const ChatHistoryPage = lazy(() => import("./pages/ChatHistoryPage/ChatHistoryPage"));
+const ChatHistoryPage = lazy(() => import("./pages/ChatHistoryPage/ChatHistoryPage"));
+const BookmarksPage = lazy(() => import("./pages/BookmarksPage/BookmarksPage"));
+const AdminDashboardPage = lazy(() => import("./pages/AdminDashboard/AdminDashboard"));
+const AdminCachePage = lazy(() => import("./pages/AdminCache/AdminCache"));
 
 function App() {
   return (
@@ -49,15 +52,59 @@ function App() {
               }
             />
             {/* <Route
-            path="/chat-history"
-            element={
-              <MainLayout>
-                <Suspense fallback={<LoadingScreen />}>
-                  <ChatHistoryPage />
-                </Suspense>
-              </MainLayout>
-            }
-          /> */}
+              path="/chatbot/:convoId"
+              element={
+                <MainLayout>
+                  <Suspense fallback={<LoadingScreen />}>
+                    <Chatbot />
+                  </Suspense>
+                </MainLayout>
+              }
+            /> */}
+            <Route
+              path="/chat-history"
+              element={
+                <MainLayout>
+                  <Suspense fallback={<LoadingScreen />}>
+                    <ChatHistoryPage />
+                  </Suspense>
+                </MainLayout>
+              }
+            />
+            <Route
+              path="/bookmarks"
+              element={
+                <MainLayout>
+                  <Suspense fallback={<LoadingScreen />}>
+                    <BookmarksPage />
+                  </Suspense>
+                </MainLayout>
+              }
+            />
+
+            <Route
+              path="/admin"
+              element={
+                <MainLayout>
+                  <Suspense fallback={<LoadingScreen />}>
+                    <AdminDashboardPage />
+                  </Suspense>
+                </MainLayout>
+              }
+            />
+
+            <Route
+              path="/admin/cache"
+              element={
+                <MainLayout>
+                  <Suspense fallback={<LoadingScreen />}>
+                    <AdminCachePage />
+                  </Suspense>
+                </MainLayout>
+              }
+            />
+
+
 
           </Route>
 

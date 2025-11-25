@@ -1,5 +1,3 @@
-// import { API_ENDPOINTS } from '../../../config/api.js';
-
 export const getChatHistory = async (convoId) => {
     try {
         const response = await fetch(`/api/chat/chat-history/${convoId}`);
@@ -13,62 +11,44 @@ export const getChatHistory = async (convoId) => {
     }
 };
 
-// export const sendMessage = async ({ message, conversationId, fileContent }) => {
-//     const maxRetries = 3;
-//     const timeout = 30000; // 30 seconds timeout
-//     const baseDelay = 1000; // Start with 1 second delay
+export const getPersonalizedGreeting = async () => {
+    try {
+        const response = await fetch('/api/chat/greeting', {
+            credentials: 'include'
+        });
+        if (!response.ok) {
+            throw new Error("Failed to fetch personalized greeting");
+        }
+        const data = await response.json();
+        return {
+            greeting: data.greeting,
+            userTokenUsage: data.userTokenUsage || null
+        };
+    } catch (error) {
+        console.error("Greeting fetch error:", error);
+        // Return default greeting on error
+        return {
+            greeting: "Hello! 👋 I'm your AI assistant. How can I help you today?",
+            userTokenUsage: null
+        };
+    }
+};
 
-//     const fetchWithTimeout = async (retryCount = 0) => {
-//         try {
-//             console.log('Sending message:', { message, conversationId, fileContent });
-//             const controller = new AbortController();
-//             const timeoutId = setTimeout(() => controller.abort(), timeout);
-
-//             const response = await fetch(API_ENDPOINTS.CHAT, {
-//                 method: 'POST',
-//                 headers: {
-//                     'Content-Type': 'application/json',
-//                 },
-//                 body: JSON.stringify({ message, conversationId, fileContent }),
-//                 signal: controller.signal
-//             });
-
-//             clearTimeout(timeoutId);
-
-//             if (!response.ok) {
-//                 throw new Error(`HTTP error! status: ${response.status}`);
-//             }
-
-//             const data = await response.json();
-//             console.log('Response received:', data);
-//             return data;
-//         } catch (error) {
-//             if (error.name === 'AbortError') {
-//                 throw new Error('Request timed out. Please try again.');
-//             }
-
-//             if (error.message.includes('Failed to fetch') && retryCount < maxRetries) {
-//                 const delay = baseDelay * Math.pow(2, retryCount);
-//                 console.log(`Retrying in ${delay}ms... (Attempt ${retryCount + 1}/${maxRetries})`);
-//                 await new Promise(resolve => setTimeout(resolve, delay));
-//                 return fetchWithTimeout(retryCount + 1);
-//             }
-
-//             throw error;
-//         }
-//     };
-
-//     try {
-//         return await fetchWithTimeout();
-//     } catch (error) {
-//         console.error('Error sending message:', error);
-//         throw new Error(
-//             error.message === 'Failed to fetch'
-//                 ? 'Unable to connect to the server. Please check your internet connection.'
-//                 : error.message
-//         );
-//     }
-// };
+export const getAcademicCalendarIntro = async () => {
+    try {
+        const response = await fetch('/api/chat/academic-calendar-intro', {
+            credentials: 'include'
+        });
+        if (!response.ok) {
+            throw new Error("Failed to fetch academic calendar intro");
+        }
+        const data = await response.json();
+        return data?.message;
+    } catch (error) {
+        console.error("Academic calendar intro fetch error:", error);
+        return null;
+    }
+};
 
 export const sendMessage = async ({ message, conversationID }) => {
 

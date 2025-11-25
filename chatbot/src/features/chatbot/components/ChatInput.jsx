@@ -125,8 +125,8 @@ const InputChatBox = ({ isLoading, submitInput }) => {
     // };
 
     return (
-        <div className="flex flex-col w-full max-w-6xl mx-auto">
-            <div className="flex flex-col bg-white border border-gray-200 rounded-lg shadow-lg px-4 py-2">
+        <div className="flex flex-col w-full max-w-4xl mx-auto px-4">
+            <div className="flex flex-col bg-white/90 backdrop-blur-sm border border-gray-200/50 rounded-2xl shadow-2xl px-6 py-4 transition-all duration-300 hover:shadow-xl focus-within:shadow-xl focus-within:border-emerald-300">
 
                 {/* Progress Bar */}
                 {/* {isUploading && (
@@ -196,53 +196,70 @@ const InputChatBox = ({ isLoading, submitInput }) => {
                 </div> */}
 
                 {/*The main input box */}
-                <div className="flex items-end space-x-2">
-                    {/* File Upload Button */}
-                    {/* <input
-                        type="file"
-                        id="file-upload"
-                        onChange={handleFileChange}
-                        className="hidden"
-                        multiple
-                    /> */}
-                    {/* <label
-                        htmlFor="file-upload"
-                        className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full cursor-pointer"
-                    >
-                        <Paperclip className="w-5 h-5 text-gray-500 dark:text-gray-400" />
-                    </label> */}
-
-                    {/* Text area */}
-                    <textarea
-                        ref={textareaRef} // Add this ref
-                        value={input}
-                        onChange={handleInputChange} // Change this function
-                        onKeyDown={handleKeyDown}
-                        placeholder="Type your message..."
-                        // className="flex-1 outline-none resize-none min-h-[40px] max-h-[120px] overflow-y-auto"
-                        className="flex-1 outline-none resize-none min-h-[40px] max-h-[120px] overflow-y-auto p-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-transparent"
-                        // disabled={isUploading || isSubmitting}
-                        disabled={isLoading}
-                        rows={1} // Start with 1 row
-                    />
+                <div className="flex items-end gap-4">
+                    {/* Text area container */}
+                    <div className="flex-1 relative">
+                        <textarea
+                            ref={textareaRef}
+                            value={input}
+                            onChange={handleInputChange}
+                            onKeyDown={handleKeyDown}
+                            placeholder="Type your message to the assistant..."
+                            className="w-full outline-none resize-none min-h-[44px] max-h-[120px] overflow-y-auto px-4 py-3 bg-gray-50/50 border border-gray-200/50 rounded-xl transition-all duration-300 focus:bg-white focus:border-emerald-300 focus:ring-2 focus:ring-emerald-100 placeholder-gray-400 text-gray-700 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
+                            disabled={isLoading}
+                            rows={1}
+                        />
+                        
+                        {/* Character counter or loading indicator */}
+                        {input.length > 0 && (
+                            <div className="absolute bottom-1 right-3 text-xs text-gray-400">
+                                {input.length}
+                            </div>
+                        )}
+                    </div>
 
                     {/* Submit button */}
-                    <div>
+                    <div className="pb-1">
                         <button
                             onClick={handleSubmit}
-                            // disabled={isUploading || isSubmitting || (!input.trim() && files.length === 0)}
                             disabled={!input.trim() || isLoading}
-                            // className="bg-green-900 p-2 rounded-full disabled:opacity-50"
-                            // className="rounded-full text-gray-500 hover:text-green-500 hover:bg-green-50 transition-colors duration-200 disabled:opacity-50"
-                            // className={`rounded-full ${!(isUploading || isSubmitting || (!input.trim() && files.length === 0))
-                            className={`rounded-full ${!(!input.trim() || isLoading)
-                                ? 'text-green-500 transition-colors duration-200 hover:text-green-700'
-                                : 'opacity-50'
-                                }`}
+                            className={`group relative p-3 rounded-xl transition-all duration-300 transform ${
+                                !input.trim() || isLoading
+                                    ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                                    : 'bg-gradient-to-br from-emerald-500 to-emerald-600 text-white hover:from-emerald-600 hover:to-emerald-700 hover:scale-105 hover:shadow-lg active:scale-95'
+                            }`}
                         >
-                            <Send className="w-5 h-5" />
+                            {isLoading ? (
+                                <div className="w-5 h-5 border-2 border-gray-300 border-t-transparent rounded-full animate-spin"></div>
+                            ) : (
+                                <Send className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                            )}
                         </button>
                     </div>
+                </div>
+                
+                {/* Typing indicator */}
+                <div className="flex items-center justify-between mt-2 px-1 min-h-[20px]">
+                    <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                            <span>Press</span>
+                            <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-gray-500 font-mono">Enter</kbd>
+                            <span>to send,</span>
+                            <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-gray-500 font-mono">Shift+Enter</kbd>
+                            <span>for new line</span>
+                        </div>
+                    </div>
+                    
+                    {isLoading && (
+                        <div className="flex items-center gap-2 text-xs text-emerald-600">
+                            <div className="flex gap-1">
+                                <div className="w-1 h-1 bg-emerald-400 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
+                                <div className="w-1 h-1 bg-emerald-400 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
+                                <div className="w-1 h-1 bg-emerald-400 rounded-full animate-bounce"></div>
+                            </div>
+                            <span>Assistant is thinking...</span>
+                        </div>
+                    )}
                 </div>
 
             </div>

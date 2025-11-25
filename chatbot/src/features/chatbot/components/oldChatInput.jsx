@@ -391,12 +391,12 @@ const InputChatBox = ({ input, setInput, handleSendMessage, onStreamingResponse,
 
             // Prevent submission if already in progress or input is empty
             if (isSubmitting || submitLock.current || requestInProgress.current) {
-                console.log("Submission in progress, ignoring Enter key");
+                // console.log("Submission in progress, ignoring Enter key");
                 return;
             }
 
             if (!input.trim() && files.length === 0) {
-                console.log("No input or files to submit");
+                // console.log("No input or files to submit");
                 return;
             }
 

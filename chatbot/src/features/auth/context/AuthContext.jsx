@@ -9,25 +9,25 @@ export const AuthProvider = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true);
 
   const refreshAuth = useCallback(async () => {
-    console.log('🔍 Starting auth check...');
+    // console.log('🔍 Starting auth check...');
     setIsLoading(true);
     try {
       const result = await authService.checkAuth();
-      console.log('🔍 Auth check result:', result);
+      // console.log('🔍 Auth check result:', result);
 
       if (result) {
         setUser(result);
-        console.log('✅ User authenticated:', result);
+        // console.log('✅ User authenticated:', result);
       } else {
         setUser(null);
-        console.log('❌ User not authenticated');
+        // console.log('❌ User not authenticated');
       }
     } catch (err) {
       console.error('❌ Auth check failed:', err);
       setUser(null);
     } finally {
       setIsLoading(false);
-      console.log('🔍 Auth check completed');
+      // console.log('🔍 Auth check completed');
     }
   }, []);
 
@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const handleStorage = (e) => {
       if (e.key === 'logout') {
-        console.log('🧭 Detected logout from another tab, refreshing auth...');
+        // console.log('🧭 Detected logout from another tab, refreshing auth...');
         refreshAuth();
       }
     };
@@ -48,10 +48,13 @@ export const AuthProvider = ({ children }) => {
     return () => window.removeEventListener('storage', handleStorage);
   }, [refreshAuth]);
 
-  console.log('🔍 AuthContext state:', { user, isAuthenticated: !!user, isLoading });
+  // console.log('🔍 AuthContext state:', { user, isAuthenticated: !!user, isLoading });
+
+  const isAuthenticated = !!user;
+  const isAdmin = !!user?.isAdmin;
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: !!user, isLoading, refreshAuth }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, isAdmin, isLoading, refreshAuth }}>
       {children}
     </AuthContext.Provider>
   );

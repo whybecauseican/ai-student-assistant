@@ -1,0 +1,327 @@
+🟢 Project Rules – PULSE (FEU Tech AI Student Assistant)
+
+For Cursor – Master Project Configuration
+
+1. High-Level Purpose
+
+This project is PULSE, the official FEU Tech AI student assistant.
+
+Primary users: students (future: faculty/admin).
+
+Main responsibilities:
+
+Answer questions about subjects, grades, GWA, failing subjects, retakes, and schedules using FEU’s Student APIs.
+
+Provide academic calendar and policy information using RAG / file_search from FEU Tech’s Knowledge Base.
+
+Maintain a friendly, supportive, and student-first tone.
+
+2. Core Architectural Principles
+
+LLM → language + reasoning,
+Backend → trusted source of truth.
+
+PULSE must never call SIS APIs directly from the LLM prompt.
+
+All student data travels as:
+
+SIS APIs → Orchestration Layer → Clean JSON → LLM
+
+For policy/calendar/manual-based questions, use:
+
+RAG (file_search), not SIS.
+
+Maintain existing SSE streaming format and contract.
+
+3. Student Data: Rules & Architecture
+3.1. External SIS APIs (3 Total)
+
+Current APIs used:
+
+stud_info_ai
+
+students_curriculum_with_grades_ai
+
+schedule_ai
+
+Rules:
+
+All SIS calls must go through external-api-service.js.
+
+Do not move credentials or SIS URLs outside this service.
+
+Assume responses come in inconsistent formats (nested arrays, stringified numbers).
+
+Always normalize before use.
+
+3.2. Orchestration Layer
+
+Introduce:
+
+✅ getStudentDashboardOrchestrator(id_number)
+
+This orchestrator:
+
+Calls all 3 SIS APIs in parallel.
+
+Normalizes:
+
+Student Info
+
+Curriculum + Grades
+
+Weekly Schedule
+
+Computes:
+
+GWA / GPA
+
+Grade flat list
+
+Group-by-term SY
+
+Retake subjects
+
+Returns clean JSON:
+
+{
+  id_number: string,
+  studentInfo: {...} | null,
+  gwaOverall: number | null,
+  gradesByTerm: { [label: string]: GradeEntry[] },
+  retakes: RetakeEntry[],
+  schedule: ScheduleData | null
+}
+
+
+Future orchestrators:
+
+getGwaHistoryOrchestrator
+
+getRetakeOverviewOrchestrator
+
+getAcademicCalendarOrchestrator
+
+3.3. Caching
+
+Use student-data-cache.js:
+
+Cache per user._id
+
+TTL: ~5 minutes
+
+Controllers should:
+
+Check cache → fetch orchestrator → update cache
+
+Never embed raw SIS data directly into prompts.
+
+4. LLM Rules – System Prompt & Behavior
+4.1. Models
+
+Default: gpt-4o-mini (tool-enabled version for file_search).
+
+Use basicModelNoTools for:
+
+internal intent extraction
+
+meta tasks
+
+no tool access required
+
+4.2. FEU Tech Grading Rules (MANDATORY)
+
+PULSE must always follow:
+
+4.0 → Highest grade (excellent)
+
+3.5 → 1.0 → Passing
+
+0.0 / “Fail” → Failing
+
+Never guess grades that do not exist in SIS data
+
+Never invert the interpretation (4.0 is NOT a fail)
+
+Embed these rules in every system prompt that handles student data.
+
+4.3. Student Data Context Injection
+
+Instead of a large studentDataContext markdown blob:
+
+Insert structured JSON:
+
+{ role: "system", name: "student_dashboard_context", content: JSON.stringify(dashboardData) }
+
+
+Rules:
+
+Do not restate the raw JSON to the student.
+
+Use the data strictly to:
+
+Build tables
+
+Identify failing subjects
+
+Compute interpretations
+
+If data is missing → explicitly say “data unavailable” instead of hallucinating.
+
+4.4. Intent Extraction
+
+Function: extractStudentIntent(message)
+Model: basicModelNoTools
+
+Rules:
+
+Should return structured JSON (e.g. { intent_type: "...", scope: "..." })
+
+LLM handles:
+
+typos
+
+Tagalog / Taglish
+
+mixed intent
+
+Backend only routes based on the structured output.
+
+5. Chat Controller (handleChatStream) Rules
+
+Flow must follow:
+
+1. VerifyAuth → attach req.user
+2. Enforce user spending limits
+3. Fetch dashboard data (cache → orchestrator)
+4. Run intent extraction
+5. Run callLlmWithDashboard(...)
+6. Stream response using SSE
+
+Rules:
+
+DO NOT call SIS APIs directly in controller.
+
+DO NOT re-create long prompt blocks containing raw SIS arrays.
+
+DO NOT alter the existing SSE event schema:
+
+message
+
+token
+
+complete
+
+debug
+
+error
+
+6. RAG / Vector Store Rules
+
+PULSE uses file_search only for:
+
+Academic Calendar
+
+Policies
+
+FAQs
+
+Academic processes
+
+Program/college/CHED reference documents
+
+Rules:
+
+Do NOT place student grades or SIS data into vector store.
+
+SIS = always real-time truth; RAG = policy reference.
+
+When both data and policy are involved:
+
+Use SIS for data
+
+Use RAG for policy explanation
+
+7. Frontend & Streaming Reliability Rules
+
+Preserve the protocol used by useChat:
+
+User message optimistic rendering
+
+Streaming tokens
+
+Model info updates
+
+Conversation history merges
+
+Do NOT modify event types without updating the entire chain.
+
+8. Tone & Response Style – PULSE Persona
+
+PULSE should be:
+
+Friendly, student-focused, supportive
+
+Clear and precise when discussing grades and retakes
+
+Encouraging but factual when explaining failures or low grades
+
+Always use:
+
+Markdown tables for structured data
+
+Helpful breakdowns of grades and terms
+
+Clear next-step guidance when asked (“Who to contact?”)
+
+Avoid:
+
+Harsh or judgmental tone
+
+Overly formal academic wording
+
+Excessive emojis (use tastefully)
+
+9. Extensibility Rules
+
+When building new features:
+
+First create a new use-case-level orchestrator.
+Example:
+
+getAcademicCalendarOrchestrator(term, sy)
+
+
+Do NOT:
+
+add more raw SIS logic into controllers
+
+let LLM infer missing data
+
+re-embed entire APIs into prompts
+
+Each new feature must extend:
+
+APIs → Orchestrator → Clean JSON → LLM
+
+This keeps PULSE stable and predictable.
+
+10. Safety, Accuracy & No-Hallucination Rules
+
+If SIS API returns incomplete/missing data → tell the student.
+
+Never fabricate:
+
+Subjects
+
+Grades
+
+GWA
+
+Retakes
+
+Schedules
+
+If RAG cannot find policies → acknowledge uncertainty.
+
+When unsure → direct user to Registrar/Program Head.

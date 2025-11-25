@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import Session from '../models/session.js';
 import User from '../models/user.js';
+import { isAdminEmail } from '../utils/admin-utils.js';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -30,8 +31,12 @@ export const verifyAuth = async (req, res, next) => {
       return res.status(401).json({ message: 'User not found' });
     }
 
+    const isAdmin = isAdminEmail(user.email);
+    user.isAdmin = isAdmin;
+
     req.user = user; // Attach full user document to request
     req.session = session;
+    req.isAdmin = isAdmin;
     next();
   } catch (err) {
     console.error('Auth verification error:', err);

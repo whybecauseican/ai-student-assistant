@@ -1,6 +1,6 @@
 // routes/authRoutes.js
 import express from 'express';
-import { startLogin, logoutUser, handleCallback, getMe, checkAuthStatus, unifiedLogin } from '../controllers/auth-controllers/auth-controller.js';
+import { startLogin, logoutUser, handleCallback, getMe, checkAuthStatus } from '../controllers/auth-controllers/auth-controller.js';
 import { verifyAuth } from '../middleware/verify-auth.js';
 
 const router = express.Router();

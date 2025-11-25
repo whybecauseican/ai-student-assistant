@@ -6,6 +6,14 @@ const messageSchema = new mongoose.Schema({
   timestamp: {
     type: Date,
     default: Date.now
+  },
+  model: {
+    type: String,
+    default: null
+  },
+  modelId: {
+    type: String,
+    default: null
   }
 //   embedding: {
 //     type: [Number],

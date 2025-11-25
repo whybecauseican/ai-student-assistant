@@ -1,4 +1,4 @@
-import templatelogo from "../../assets/images/template-logo.png";
+// Background removed - using gradient instead
 import SignInButton from '../../features/auth/components/SignInButton';
 
 import { useNavigate } from "react-router-dom";
@@ -45,35 +45,23 @@ const LandingPage = () => {
         {/* Left Section */}
         <div className="flex flex-col justify-center items-start p-8 md:p-16 bg-white order-2 md:order-1">
           <h1 className="text-4xl md:text-6xl font-bold mb-4 text-green-700">
-            Feubie
+            AI Assistant
           </h1>
 
           <p className="text-lg md:text-xl text-gray-600 mb-8 md:mb-12 max-w-lg">
-            Your intelligent companion for all things FEU. Get instant answers, guidance,
+            Your intelligent companion for university information. Get instant answers, guidance,
             and support through our advanced chatbot designed specifically for our school community.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-            {/* Learn More Button */}
-            <button
-              className="px-6 md:px-8 py-3 md:py-4 text-base md:text-lg border-2 border-emerald  
-              text-[#006837] hover:bg-green-50 rounded-lg transition-colors duration-300 
-              w-full sm:w-auto whitespace-nowrap"
-            >
-              Learn More
-            </button>
-
             <SignInButton />
           </div>
         </div>
 
-        {/* Right Section - Background Image */}
+        {/* Right Section - Gradient Background */}
         <div className="h-[300px] md:h-auto order-1 md:order-2 relative">
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${templatelogo})` }}
-          >
-            <div className="absolute inset-0 bg-green-900/30" />
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-500 via-green-500 to-teal-500">
+            <div className="absolute inset-0 bg-gradient-to-t from-green-900/50 to-transparent" />
           </div>
         </div>
       </div>

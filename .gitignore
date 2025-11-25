@@ -1,0 +1,115 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+*.local
+
+# Logs
+logs/
+*.log
+server.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Testing
+coverage/
+.nyc_output/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Sensitive data
+*.pem
+*.key
+*.cert
+secrets/
+
+# Build artifacts
+.vite/
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# parcel-bundler cache
+.cache
+.parcel-cache
+
+# Next.js
+.next
+out
+
+# Nuxt.js
+.nuxt
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/
+
+# FEU Tech specific images (confidential)
+chatbot/src/assets/images/feutech-logo.png
+chatbot/src/assets/images/Tammy_*.png
+chatbot/src/assets/images/academic*.webp
+chatbot/src/assets/images/administrative*.webp
+chatbot/src/assets/images/admissions*.webp
+chatbot/src/assets/images/finance*.webp
+chatbot/src/assets/images/registrar*.webp
+chatbot/src/assets/images/Achievement*.webp
+chatbot/src/assets/images/default-pic.png
+chatbot/src/assets/images/logo.png
+chatbot/src/assets/images/template-logo.png
+chatbot/FINAL WEBSITE ABOUT/
+
